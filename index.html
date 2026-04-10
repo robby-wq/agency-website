@@ -1,285 +1,73 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Missed-Call Text-Back for HVAC, Plumbers & Roofers. Instantly engage missed callers via text before they dial your competitor.">
-  <title>[Your Agency Name] — Stop Losing Ad Revenue to Missed Phone Calls</title>
-
-  <!-- Tailwind via Play CDN (perfect for Cloudflare Pages prototype deploys) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Inter font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <style>
-    html { font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif; }
-    body { -webkit-font-smoothing: antialiased; }
-
-    /* Subtle grid pattern behind the hero */
-    .bg-grid {
-      background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
-    }
-
-    /* Warm glow behind the CTA */
-    .cta-glow {
-      box-shadow: 0 10px 40px -10px rgba(251, 146, 60, 0.5), 0 0 0 1px rgba(251, 146, 60, 0.2);
-      transition: all 0.2s ease;
-    }
-    .cta-glow:hover {
-      box-shadow: 0 15px 60px -5px rgba(251, 146, 60, 0.7), 0 0 0 1px rgba(251, 146, 60, 0.4);
-      transform: translateY(-2px);
-    }
-
-    /* Slow pulse on the "live" dot */
-    @keyframes soft-pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-    .pulse { animation: soft-pulse 2s ease-in-out infinite; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The automated missed-call text-back engine for high-volume home service professionals. Capture lost revenue before they call your competitor.">
+<title>ServiceIntercept — Stop Leaking Ad Spend.</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+html { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-feature-settings: 'cv11', 'ss01', 'ss03'; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.tight { letter-spacing: -0.035em; }
+.tracked { letter-spacing: 0.18em; }
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100">
+<body class="bg-slate-900 text-white selection:bg-blue-500 selection:text-white">
 
-  <!-- ===================== NAV ===================== -->
-  <nav class="absolute top-0 left-0 right-0 z-20 px-6 py-6">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center">
-          <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-          </svg>
-        </div>
-        <span class="font-bold text-base tracking-tight">[Your Agency Name]</span>
-      </a>
-      <a href="#how-it-works" class="hidden sm:inline-block text-sm text-slate-400 hover:text-white transition">How it works</a>
-    </div>
-  </nav>
+<nav class="sticky top-0 z-50 backdrop-blur-md bg-slate-900/80 border-b border-slate-800">
+<div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+<a href="#" class="text-[15px] font-semibold tracking-tight text-white">ServiceIntercept</a>
+<a href="#" class="inline-flex items-center px-5 py-2 rounded-full bg-blue-500 text-white text-sm font-semibold hover:bg-blue-400 transition-colors">Get Started</a>
+</div>
+</nav>
 
-  <!-- ===================== HERO ===================== -->
-  <header class="relative overflow-hidden">
-    <!-- grid backdrop -->
-    <div class="absolute inset-0 bg-grid"></div>
-    <!-- warm glow -->
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-orange-500/10 blur-3xl pointer-events-none"></div>
+<section class="px-6 pt-32 pb-32 md:pt-48 md:pb-48">
+<div class="max-w-4xl mx-auto text-center">
+<div class="inline-block text-xs font-semibold tracked uppercase text-blue-500 mb-10">Missed-Call Text-Back Engine</div>
+<h1 class="tight text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold text-white leading-[0.95] mb-10">Stop Leaking<br>Ad Spend.</h1>
+<p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-12">The automated missed-call text-back engine for high-volume home service professionals. Capture lost revenue before they call your competitor.</p>
+<a href="#logic" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-blue-500 text-white font-semibold text-base hover:bg-blue-400 transition-colors">
+See the Math
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+</a>
+</div>
+</section>
 
-    <div class="relative max-w-5xl mx-auto px-6 pt-36 pb-24 md:pt-44 md:pb-32 text-center">
-      <!-- Eyebrow tag -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-orange-500/20 bg-orange-500/5 text-orange-300 text-xs font-medium mb-8">
-        <span class="w-1.5 h-1.5 rounded-full bg-orange-400 pulse"></span>
-        Built for HVAC &middot; Plumbers &middot; Roofers
-      </div>
+<section id="logic" class="px-6 py-24 md:py-36 border-t border-slate-800">
+<div class="max-w-6xl mx-auto">
+<div class="max-w-2xl mb-20">
+<div class="text-xs font-semibold tracked uppercase text-blue-500 mb-5">The Logic</div>
+<h2 class="tight text-4xl md:text-5xl font-extrabold text-white leading-[1.05]">Three steps from missed call to booked job.</h2>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<article class="p-10 rounded-2xl border border-slate-800 bg-slate-800/50 hover:border-slate-700 transition-colors">
+<div class="text-xs font-semibold tracked uppercase text-blue-500 mb-8">01 &mdash; The Bleed</div>
+<h3 class="tight text-2xl md:text-[26px] font-bold text-white leading-snug mb-5">80% of missed callers don&rsquo;t leave voicemails.</h3>
+<p class="text-slate-400 leading-relaxed">They hang up and dial the next name on Google. Every ring you miss is revenue you already paid to earn.</p>
+</article>
+<article class="p-10 rounded-2xl border border-slate-800 bg-slate-800/50 hover:border-slate-700 transition-colors">
+<div class="text-xs font-semibold tracked uppercase text-blue-500 mb-8">02 &mdash; The Intercept</div>
+<h3 class="tight text-2xl md:text-[26px] font-bold text-white leading-snug mb-5">Automated SMS engages them in under 60 seconds.</h3>
+<p class="text-slate-400 leading-relaxed">A personal, on-brand text fires before they&rsquo;ve closed the dialer. The conversation starts itself.</p>
+</article>
+<article class="p-10 rounded-2xl border border-slate-800 bg-slate-800/50 hover:border-slate-700 transition-colors">
+<div class="text-xs font-semibold tracked uppercase text-blue-500 mb-8">03 &mdash; The Recovery</div>
+<h3 class="tight text-2xl md:text-[26px] font-bold text-white leading-snug mb-5">Turn dead air into booked jobs.</h3>
+<p class="text-slate-400 leading-relaxed">The AI qualifies, schedules, and hands the job back to your team &mdash; already warmed up and ready to close.</p>
+</article>
+</div>
+</div>
+</section>
 
-      <!-- Headline -->
-      <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05] mb-6">
-        Stop Losing Ad Revenue to<br class="hidden sm:block">
-        <span class="bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500 bg-clip-text text-transparent">
-          Missed Phone Calls.
-        </span>
-      </h1>
-
-      <!-- Subheadline -->
-      <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-        Instantly engage missed callers via text before they dial your competitor.
-        <span class="text-slate-300">Built for Home Service Professionals.</span>
-      </p>
-
-      <!-- CTA -->
-      <a href="#how-it-works" class="cta-glow inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-bold text-lg">
-        See How It Works
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-        </svg>
-      </a>
-
-      <!-- Trust row -->
-      <div class="mt-16 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-slate-500 uppercase tracking-wider font-medium">
-        <span>Replies in under 60 seconds</span>
-        <span class="hidden md:inline text-slate-700">&bull;</span>
-        <span>No app for your customer</span>
-        <span class="hidden md:inline text-slate-700">&bull;</span>
-        <span>Setup in 10 minutes</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- ===================== PROBLEM / SOLUTION / RESULT ===================== -->
-  <section class="relative py-20 md:py-28 border-t border-slate-900 bg-slate-950">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-14">
-        <div class="inline-block px-3 py-1 rounded-full border border-slate-800 bg-slate-900/50 text-slate-400 text-xs font-semibold uppercase tracking-wider mb-4">
-          The Math
-        </div>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-          Every missed call is a job you already paid for.
-        </h2>
-        <p class="text-slate-400 max-w-2xl mx-auto">
-          Here's what actually happens between the first ring and the next Google result.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-5">
-
-        <!-- PROBLEM -->
-        <div class="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-red-500/40 transition duration-300">
-          <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-            </svg>
-          </div>
-          <div class="text-xs uppercase tracking-widest text-red-400 font-bold mb-2">The Problem</div>
-          <h3 class="text-2xl font-bold mb-3 leading-tight">
-            <span class="text-red-400">80%</span> of callers don't leave voicemails.
-          </h3>
-          <p class="text-slate-400 leading-relaxed">
-            They just hang up and dial the next business on Google. You paid for the click. You paid for the ad. And you never even knew they rang.
-          </p>
-        </div>
-
-        <!-- SOLUTION -->
-        <div class="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-orange-500/40 transition duration-300">
-          <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-            </svg>
-          </div>
-          <div class="text-xs uppercase tracking-widest text-orange-400 font-bold mb-2">The Solution</div>
-          <h3 class="text-2xl font-bold mb-3 leading-tight">
-            Automated text within <span class="text-orange-400">60 seconds</span>.
-          </h3>
-          <p class="text-slate-400 leading-relaxed">
-            Our AI detects the missed call and fires a personal text back to the caller before they've opened the next Google result. Most customers reply instantly.
-          </p>
-        </div>
-
-        <!-- RESULT -->
-        <div class="p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-emerald-500/40 transition duration-300">
-          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6">
-            <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-            </svg>
-          </div>
-          <div class="text-xs uppercase tracking-widest text-emerald-400 font-bold mb-2">The Result</div>
-          <h3 class="text-2xl font-bold mb-3 leading-tight">
-            Recover <span class="text-emerald-400">thousands</span> in lost jobs every month.
-          </h3>
-          <p class="text-slate-400 leading-relaxed">
-            A single HVAC repair pays for the system many times over. One roof quote can pay for a year. Every missed call becomes a booked job.
-          </p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== HOW IT WORKS ===================== -->
-  <section id="how-it-works" class="relative py-20 md:py-28 border-t border-slate-900 bg-gradient-to-b from-slate-950 to-slate-900">
-    <div class="max-w-5xl mx-auto px-6">
-      <div class="text-center mb-14">
-        <div class="inline-block px-3 py-1 rounded-full border border-slate-800 bg-slate-900/50 text-slate-400 text-xs font-semibold uppercase tracking-wider mb-4">
-          How It Works
-        </div>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">
-          Live in 10 minutes. Running forever.
-        </h2>
-        <p class="text-slate-400 max-w-xl mx-auto">
-          Three steps. No app for your customer. No hardware. No re-training your front desk.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-5">
-
-        <!-- STEP 1 -->
-        <div class="p-8 rounded-2xl bg-slate-900/70 border border-slate-800 relative">
-          <div class="flex items-center gap-4 mb-5">
-            <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-orange-500/20 to-amber-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 font-extrabold text-lg">
-              1
-            </div>
-            <div class="text-xs uppercase tracking-widest text-slate-500 font-bold">Connect</div>
-          </div>
-          <h3 class="text-xl font-bold mb-3">Link your business number.</h3>
-          <p class="text-slate-400 leading-relaxed">
-            Connect your existing landline or mobile in under two minutes. You keep your number. Nothing changes for your callers.
-          </p>
-        </div>
-
-        <!-- STEP 2 -->
-        <div class="p-8 rounded-2xl bg-slate-900/70 border border-slate-800 relative">
-          <div class="flex items-center gap-4 mb-5">
-            <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-orange-500/20 to-amber-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 font-extrabold text-lg">
-              2
-            </div>
-            <div class="text-xs uppercase tracking-widest text-slate-500 font-bold">Detect</div>
-          </div>
-          <h3 class="text-xl font-bold mb-3">System detects a missed call.</h3>
-          <p class="text-slate-400 leading-relaxed">
-            Whether you're on another job, asleep, or it's the weekend, the AI picks it up the instant the caller hangs up unanswered.
-          </p>
-        </div>
-
-        <!-- STEP 3 -->
-        <div class="p-8 rounded-2xl bg-slate-900/70 border border-slate-800 relative">
-          <div class="flex items-center gap-4 mb-5">
-            <div class="w-11 h-11 rounded-lg bg-gradient-to-br from-orange-500/20 to-amber-500/10 border border-orange-500/30 flex items-center justify-center text-orange-400 font-extrabold text-lg">
-              3
-            </div>
-            <div class="text-xs uppercase tracking-widest text-slate-500 font-bold">Secure</div>
-          </div>
-          <h3 class="text-xl font-bold mb-3">AI texts the customer to secure the job.</h3>
-          <p class="text-slate-400 leading-relaxed">
-            A personal, on-brand text fires within 60 seconds. The AI qualifies the lead and hands the job back to you, ready to close.
-          </p>
-        </div>
-
-      </div>
-
-      <!-- Bottom CTA -->
-      <div class="text-center mt-16">
-        <a href="mailto:hello@youragency.com" class="cta-glow inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-bold text-lg">
-          Book a 15-minute demo
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-          </svg>
-        </a>
-        <p class="mt-4 text-sm text-slate-500">No credit card. No contract. Just the math.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="border-t border-slate-900 bg-slate-950 py-12">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-2.5">
-        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center">
-          <svg class="w-3.5 h-3.5 text-slate-950" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-          </svg>
-        </div>
-        <span class="font-semibold text-sm text-slate-300">[Your Agency Name]</span>
-      </div>
-
-      <div class="flex items-center gap-6 text-sm text-slate-400">
-        <a href="mailto:hello@youragency.com" class="hover:text-white transition">hello@youragency.com</a>
-        <a href="#" class="hover:text-white transition">Terms</a>
-        <a href="#" class="hover:text-white transition">Privacy</a>
-      </div>
-
-      <div class="text-xs text-slate-500">
-        &copy; <span id="year"></span> [Your Agency Name]. All rights reserved.
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+<footer class="border-t border-slate-800 px-6 py-10">
+<div class="max-w-6xl mx-auto">
+<p class="text-sm text-slate-500">&copy; 2026 ServiceIntercept</p>
+</div>
+</footer>
 
 </body>
 </html>
