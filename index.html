@@ -3,27 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ServiceIntercept | Stop Losing Ad Money To Missed Phone Calls</title>
+<title>ServiceIntercept | Revenue Recovery Engine for Service Contractors</title>
+<meta name="description" content="The automated response engine for high volume HVAC, plumbing, and roofing contractors. Intercept missed calls and recover lost ad spend." />
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
   tailwind.config = {
     theme: {
       extend: {
         fontFamily: {
-          sans: ['Inter', 'system-ui', 'sans-serif'],
+          sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
         },
-        colors: {
-          slatebg: '#0A0F1C',
-          slatecard: '#0F1626',
-          slateborder: '#1E2942',
-          electric: '#2D7DFF',
-          electricglow: '#4F94FF',
-        },
-        boxShadow: {
-          'glow': '0 0 60px rgba(45, 125, 255, 0.35)',
-          'glow-lg': '0 0 120px rgba(45, 125, 255, 0.45)',
-          'card': '0 20px 60px -15px rgba(0, 0, 0, 0.6)',
+        letterSpacing: {
+          'tightest': '-0.035em',
         },
       },
     },
@@ -33,214 +25,212 @@
   html { scroll-behavior: smooth; }
   body {
     font-family: 'Inter', system-ui, sans-serif;
-    background-color: #0A0F1C;
-    background-image:
-      radial-gradient(circle at 15% 10%, rgba(45, 125, 255, 0.15) 0%, transparent 45%),
-      radial-gradient(circle at 85% 0%, rgba(45, 125, 255, 0.10) 0%, transparent 40%);
-    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01", "ss03";
   }
-  .grid-bg {
-    background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
-  .gradient-text {
-    background: linear-gradient(180deg, #ffffff 0%, #b8c4dc 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .electric-text {
-    background: linear-gradient(135deg, #4F94FF 0%, #2D7DFF 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  .hairline { border-color: rgba(255, 255, 255, 0.08); }
+  .hairline-strong { border-color: rgba(255, 255, 255, 0.12); }
+  .text-dim { color: #94A3B8; }
+  .text-dimmer { color: #64748B; }
+
   .btn-primary {
-    background: linear-gradient(180deg, #3D8BFF 0%, #2D7DFF 100%);
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.25) inset,
-      0 0 0 1px rgba(45,125,255,0.5),
-      0 12px 40px -10px rgba(45, 125, 255, 0.6),
-      0 0 80px -15px rgba(45, 125, 255, 0.5);
-    transition: all 0.2s ease;
+    background: #F8FAFC;
+    color: #0F172A;
+    transition: all 0.15s ease;
   }
   .btn-primary:hover {
+    background: #FFFFFF;
     transform: translateY(-1px);
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.3) inset,
-      0 0 0 1px rgba(45,125,255,0.7),
-      0 16px 50px -10px rgba(45, 125, 255, 0.75),
-      0 0 100px -10px rgba(45, 125, 255, 0.6);
   }
-  .card-hover {
-    transition: all 0.3s ease;
+  .btn-secondary {
+    background: transparent;
+    color: #F8FAFC;
+    border: 1px solid rgba(255,255,255,0.14);
+    transition: all 0.15s ease;
   }
-  .card-hover:hover {
-    transform: translateY(-4px);
-    border-color: rgba(45, 125, 255, 0.4);
-    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.7), 0 0 60px -20px rgba(45,125,255,0.35);
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.04);
+    border-color: rgba(255,255,255,0.22);
   }
-  .pulse-dot {
-    animation: pulse 2s ease-in-out infinite;
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #64748B;
   }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(0.9); }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
-  .marquee {
-    animation: marquee 30s linear infinite;
+
+  .card {
+    background: #0B1120;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.2s ease;
   }
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+  .card:hover {
+    border-color: rgba(255,255,255,0.14);
   }
-  .hero-image-wrap {
-    position: relative;
+
+  .mono { font-family: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace; font-feature-settings: "tnum"; }
+
+  /* Chat mock */
+  .device {
+    background: #0B1120;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
   }
-  .hero-image-wrap::before {
-    content: '';
-    position: absolute;
-    inset: -40px;
-    background: radial-gradient(circle at center, rgba(45,125,255,0.25) 0%, transparent 60%);
-    z-index: -1;
-    filter: blur(40px);
+  .msg-in {
+    background: #1E293B;
+    color: #E2E8F0;
+    border-radius: 14px 14px 14px 4px;
   }
-  .number-badge {
-    background: linear-gradient(135deg, rgba(45,125,255,0.15) 0%, rgba(45,125,255,0.05) 100%);
-    border: 1px solid rgba(45,125,255,0.3);
-  }
-  .glow-line {
-    background: linear-gradient(90deg, transparent, rgba(45,125,255,0.5), transparent);
-    height: 1px;
-  }
-  .text-shadow-glow {
-    text-shadow: 0 0 40px rgba(255,255,255,0.15);
-  }
-  .floating-msg {
-    animation: float 4s ease-in-out infinite;
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+  .msg-out {
+    background: #F8FAFC;
+    color: #0F172A;
+    border-radius: 14px 14px 4px 14px;
   }
 </style>
 </head>
-<body class="text-white antialiased">
+<body class="bg-slate-950 text-slate-100">
+
+<!-- ANNOUNCEMENT STRIP -->
+<div class="border-b hairline bg-slate-950">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 h-10 flex items-center justify-center">
+    <p class="text-xs text-dim">
+      TCPA compliant messaging infrastructure for US service contractors.
+      <a href="#compliance" class="text-slate-200 underline underline-offset-2 decoration-slate-600 hover:decoration-slate-300 ml-2">Review compliance</a>
+    </p>
+  </div>
+</div>
 
 <!-- NAV -->
-<header class="relative z-50">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-6 flex items-center justify-between">
+<header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b hairline">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
     <a href="#" class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-electric to-blue-700 flex items-center justify-center shadow-glow">
-        <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      <div class="w-7 h-7 rounded-md bg-slate-100 flex items-center justify-center">
+        <svg class="w-4 h-4 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h6l2 -4 4 8 2 -4h2" />
+        </svg>
       </div>
-      <span class="text-lg font-bold tracking-tight">ServiceIntercept</span>
+      <span class="text-[15px] font-semibold tracking-tight">ServiceIntercept</span>
     </a>
-    <nav class="hidden md:flex items-center gap-8 text-sm text-slate-300">
-      <a href="#math" class="hover:text-white transition">How It Works</a>
-      <a href="#proof" class="hover:text-white transition">Results</a>
+    <nav class="hidden md:flex items-center gap-8 text-sm text-dim">
+      <a href="#product" class="hover:text-white transition">Product</a>
+      <a href="#math" class="hover:text-white transition">Revenue Model</a>
+      <a href="#infrastructure" class="hover:text-white transition">Infrastructure</a>
+      <a href="#compliance" class="hover:text-white transition">Compliance</a>
       <a href="#pricing" class="hover:text-white transition">Pricing</a>
-      <a href="#faq" class="hover:text-white transition">FAQ</a>
     </nav>
     <div class="flex items-center gap-3">
-      <a href="#" class="hidden sm:inline text-sm text-slate-300 hover:text-white transition">Sign in</a>
-      <a href="#cta" class="btn-primary text-sm font-semibold px-5 py-2.5 rounded-lg text-white">Start Free Trial</a>
+      <a href="#" class="hidden sm:inline text-sm text-dim hover:text-white transition">Sign in</a>
+      <a href="#cta" class="btn-primary text-sm font-semibold px-4 py-2 rounded-md">Request access</a>
     </div>
   </div>
 </header>
 
 <!-- HERO -->
-<section class="relative overflow-hidden">
-  <div class="absolute inset-0 grid-bg opacity-60 [mask-image:radial-gradient(ellipse_at_top,black_40%,transparent_75%)]"></div>
-  <div class="relative max-w-7xl mx-auto px-6 lg:px-8 pt-12 pb-20 lg:pt-20 lg:pb-28">
-    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+<section class="relative border-b hairline overflow-hidden">
+  <div class="absolute inset-0 dot-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_70%)]"></div>
 
-      <!-- LEFT: Headline + CTA -->
-      <div class="relative z-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-slateborder bg-slatecard/60 backdrop-blur text-xs font-medium text-slate-300 mb-7">
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-electric opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-electric"></span>
-          </span>
-          Live: 14,328 calls intercepted this week
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-8 pt-24 pb-28 lg:pt-32 lg:pb-36">
+    <div class="grid lg:grid-cols-12 gap-16 items-center">
+
+      <!-- LEFT -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border hairline-strong text-[11px] font-medium text-dim mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Revenue Recovery Infrastructure
         </div>
 
-        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tighter leading-[1.02] gradient-text text-shadow-glow">
-          Stop Losing<br/>
-          Ad Money To<br/>
-          <span class="electric-text">Missed Phone Calls.</span>
+        <h1 class="text-[44px] sm:text-6xl lg:text-[72px] font-semibold tracking-tightest leading-[1.02] text-white">
+          Stop Losing Ad Spend<br/>
+          to Unanswered Calls.
         </h1>
 
-        <p class="mt-7 text-lg lg:text-xl text-slate-400 leading-relaxed max-w-xl">
-          The automated missed call text back system for high volume home service professionals. Engage callers instantly before they dial your competitor.
+        <p class="mt-8 text-lg lg:text-xl text-dim leading-relaxed max-w-2xl">
+          The automated response engine for high volume service contractors. We intercept your missed calls and engage customers via text before they dial your competitor.
         </p>
 
-        <div class="mt-9 flex flex-col sm:flex-row gap-3">
-          <a href="#cta" class="btn-primary inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-semibold text-white">
-            Start 14 Day Free Trial
+        <div class="mt-10 flex flex-col sm:flex-row gap-3">
+          <a href="#cta" class="btn-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md font-semibold text-[15px]">
+            Request access
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </a>
-          <a href="#math" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl font-semibold text-white border border-slateborder bg-slatecard/60 hover:bg-slatecard hover:border-slate-600 transition backdrop-blur">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            Watch 90s Demo
+          <a href="#math" class="btn-secondary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md font-semibold text-[15px]">
+            See the revenue model
           </a>
         </div>
 
-        <div class="mt-10 flex items-center gap-6">
-          <div class="flex -space-x-3">
-            <img class="w-10 h-10 rounded-full border-2 border-slatebg object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&crop=faces" alt="">
-            <img class="w-10 h-10 rounded-full border-2 border-slatebg object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=faces" alt="">
-            <img class="w-10 h-10 rounded-full border-2 border-slatebg object-cover" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=faces" alt="">
-            <img class="w-10 h-10 rounded-full border-2 border-slatebg object-cover" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&h=100&fit=crop&crop=faces" alt="">
+        <div class="mt-12 pt-8 border-t hairline grid grid-cols-3 gap-6 max-w-xl">
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-dimmer font-semibold mb-1.5">Response time</div>
+            <div class="text-2xl font-semibold text-white tracking-tight mono">&lt; 30s</div>
           </div>
           <div>
-            <div class="flex items-center gap-1 text-amber-400">
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.446a1 1 0 00-1.176 0l-3.366 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.446a1 1 0 00-1.176 0l-3.366 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.446a1 1 0 00-1.176 0l-3.366 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.446a1 1 0 00-1.176 0l-3.366 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>
-              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.446a1 1 0 00-1.176 0l-3.366 2.446c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>
-            </div>
-            <p class="text-sm text-slate-400 mt-0.5"><span class="text-white font-semibold">2,400+</span> service pros recovering revenue</p>
+            <div class="text-[11px] uppercase tracking-wider text-dimmer font-semibold mb-1.5">Setup</div>
+            <div class="text-2xl font-semibold text-white tracking-tight mono">4 min</div>
+          </div>
+          <div>
+            <div class="text-[11px] uppercase tracking-wider text-dimmer font-semibold mb-1.5">Uptime SLA</div>
+            <div class="text-2xl font-semibold text-white tracking-tight mono">99.99%</div>
           </div>
         </div>
       </div>
 
-      <!-- RIGHT: Image -->
-      <div class="relative hero-image-wrap">
-        <div class="relative rounded-3xl overflow-hidden border border-slateborder shadow-card">
-          <img
-            src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=900&h=1100&fit=crop"
-            alt="Customer reading text message on iPhone"
-            class="w-full h-[560px] object-cover"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-slatebg via-transparent to-transparent opacity-70"></div>
-        </div>
-
-        <!-- Floating message bubble overlay -->
-        <div class="absolute -left-4 sm:left-6 top-10 floating-msg z-20">
-          <div class="bg-slatecard/95 backdrop-blur border border-slateborder rounded-2xl rounded-tl-sm p-4 shadow-card max-w-[260px]">
-            <div class="flex items-center gap-2 mb-2">
-              <div class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></div>
-              <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Auto Reply Sent · 4s</p>
+      <!-- RIGHT: Product mock -->
+      <div class="lg:col-span-5">
+        <div class="relative">
+          <div class="device p-5 shadow-2xl">
+            <!-- Header bar -->
+            <div class="flex items-center justify-between pb-4 border-b hairline">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"/></svg>
+                </div>
+                <div>
+                  <div class="text-[13px] font-semibold text-slate-100">(555) 284 7321</div>
+                  <div class="text-[11px] text-dimmer">Missed call · Google Ads lead</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20">
+                <span class="w-1 h-1 rounded-full bg-emerald-400"></span>
+                <span class="text-[10px] font-semibold text-emerald-400 tracking-wider uppercase">Intercepted</span>
+              </div>
             </div>
-            <p class="text-sm text-white leading-snug">Hey, this is Mike from Apex HVAC. Sorry we missed your call. What can we help you with today?</p>
-          </div>
-        </div>
 
-        <!-- Floating stat badge -->
-        <div class="absolute -right-2 sm:right-4 bottom-10 z-20">
-          <div class="bg-slatecard/95 backdrop-blur border border-slateborder rounded-2xl p-4 shadow-card">
-            <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-electric to-blue-700 flex items-center justify-center">
-                <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <!-- Messages -->
+            <div class="py-5 space-y-3">
+              <div class="flex items-end gap-2">
+                <div class="msg-out px-3.5 py-2.5 max-w-[85%]">
+                  <p class="text-[13px] leading-snug">Hi, this is Apex HVAC. Sorry we missed your call. How can we help you today?</p>
+                </div>
               </div>
-              <div>
-                <p class="text-2xl font-bold text-white leading-none">$847</p>
-                <p class="text-xs text-slate-400 mt-1">job booked from text reply</p>
+              <div class="text-[10px] text-dimmer text-right pr-1">Auto sent in 12s</div>
+
+              <div class="flex items-end gap-2">
+                <div class="msg-in px-3.5 py-2.5 max-w-[85%]">
+                  <p class="text-[13px] leading-snug">My AC just stopped working. Do you have any availability today?</p>
+                </div>
               </div>
+
+              <div class="flex items-end gap-2">
+                <div class="msg-out px-3.5 py-2.5 max-w-[85%]">
+                  <p class="text-[13px] leading-snug">We can get a tech out between 2pm and 4pm. Should I book that for you?</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Footer metric -->
+            <div class="pt-4 border-t hairline flex items-center justify-between">
+              <div class="flex items-center gap-2 text-[11px] text-dim">
+                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                Job booked in 4 messages
+              </div>
+              <div class="text-[11px] mono text-slate-300">02:14</div>
             </div>
           </div>
         </div>
@@ -250,321 +240,481 @@
   </div>
 </section>
 
-<!-- SOCIAL PROOF BANNER -->
-<section id="proof" class="relative border-y border-slateborder bg-slatecard/30 backdrop-blur">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-8">
-    <p class="text-center text-sm uppercase tracking-[0.2em] text-slate-500 font-semibold mb-6">
-      Trusted by high volume HVAC, Plumbing, and Roofing professionals
+<!-- INDUSTRY DATA STRIP -->
+<section class="border-b hairline">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-10">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <p class="section-label">Built for high volume contractors in</p>
+      <div class="flex flex-wrap items-center gap-x-10 gap-y-3 text-[13px] font-semibold text-dim tracking-wide">
+        <span>HVAC</span>
+        <span class="w-1 h-1 rounded-full bg-slate-700"></span>
+        <span>PLUMBING</span>
+        <span class="w-1 h-1 rounded-full bg-slate-700"></span>
+        <span>ROOFING</span>
+        <span class="w-1 h-1 rounded-full bg-slate-700"></span>
+        <span>ELECTRICAL</span>
+        <span class="w-1 h-1 rounded-full bg-slate-700"></span>
+        <span>GARAGE DOOR</span>
+        <span class="w-1 h-1 rounded-full bg-slate-700"></span>
+        <span>PEST CONTROL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE LOGICAL MATH -->
+<section id="math" class="relative border-b hairline">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+    <div class="max-w-3xl mb-16">
+      <p class="section-label mb-4">The Logical Math</p>
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tightest text-white leading-[1.05]">
+        The revenue is already<br/>in your call log.
+      </h2>
+      <p class="mt-6 text-lg text-dim leading-relaxed max-w-2xl">
+        You paid for every ring. When a call goes unanswered, the lead does not wait. This is the arithmetic of recovering it.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 border-t border-b hairline-strong">
+
+      <!-- Column 1 -->
+      <div class="p-10 border-b md:border-b-0 md:border-r hairline">
+        <div class="flex items-center gap-2 mb-8">
+          <span class="mono text-[11px] text-dimmer tracking-wider">01</span>
+          <div class="flex-1 h-px bg-slate-800"></div>
+        </div>
+        <h3 class="text-xl font-semibold text-white tracking-tight mb-4">The Industry Gap.</h3>
+        <p class="text-dim leading-relaxed text-[15px]">
+          Industry data shows 20% of service calls go unanswered during peak hours. 80% of those callers do not leave a voicemail.
+        </p>
+        <div class="mt-10 pt-6 border-t hairline">
+          <div class="flex items-baseline gap-3">
+            <span class="text-5xl font-semibold text-white tracking-tightest mono">20%</span>
+            <span class="text-xs text-dimmer uppercase tracking-wider">unanswered at peak</span>
+          </div>
+          <p class="text-[11px] text-dimmer mt-2 uppercase tracking-wider">Source: Industry average across service verticals</p>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="p-10 border-b md:border-b-0 md:border-r hairline bg-slate-900/30">
+        <div class="flex items-center gap-2 mb-8">
+          <span class="mono text-[11px] text-dimmer tracking-wider">02</span>
+          <div class="flex-1 h-px bg-slate-800"></div>
+        </div>
+        <h3 class="text-xl font-semibold text-white tracking-tight mb-4">The Instant Intercept.</h3>
+        <p class="text-dim leading-relaxed text-[15px]">
+          Our system triggers a professional text response within 30 seconds of a missed call, before the caller moves on.
+        </p>
+        <div class="mt-10 pt-6 border-t hairline">
+          <div class="flex items-baseline gap-3">
+            <span class="text-5xl font-semibold text-white tracking-tightest mono">30s</span>
+            <span class="text-xs text-dimmer uppercase tracking-wider">trigger window</span>
+          </div>
+          <p class="text-[11px] text-dimmer mt-2 uppercase tracking-wider">Carrier grade A2P 10DLC delivery</p>
+        </div>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="p-10">
+        <div class="flex items-center gap-2 mb-8">
+          <span class="mono text-[11px] text-dimmer tracking-wider">03</span>
+          <div class="flex-1 h-px bg-slate-800"></div>
+        </div>
+        <h3 class="text-xl font-semibold text-white tracking-tight mb-4">The Net Profit.</h3>
+        <p class="text-dim leading-relaxed text-[15px]">
+          Recovering just 2 jobs a month yields a 1,000% return on the system cost, based on standard ticket values.
+        </p>
+        <div class="mt-10 pt-6 border-t hairline">
+          <div class="flex items-baseline gap-3">
+            <span class="text-5xl font-semibold text-white tracking-tightest mono">1,000%</span>
+            <span class="text-xs text-dimmer uppercase tracking-wider">modeled ROI</span>
+          </div>
+          <p class="text-[11px] text-dimmer mt-2 uppercase tracking-wider">Based on 2 recovered jobs per month</p>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="mt-8 text-xs text-dimmer max-w-3xl leading-relaxed">
+      Figures above represent published industry averages and modeled revenue projections, not guaranteed outcomes. Individual results depend on call volume, average ticket value, and close rate.
     </p>
-    <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 opacity-70">
-      <div class="flex items-center gap-2 text-slate-400 font-bold text-lg tracking-tight">
-        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        APEX HVAC
+  </div>
+</section>
+
+<!-- REVENUE MODEL WORKED EXAMPLE -->
+<section class="relative border-b hairline">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+    <div class="grid lg:grid-cols-12 gap-16">
+      <div class="lg:col-span-5">
+        <p class="section-label mb-4">Revenue Model</p>
+        <h2 class="text-4xl lg:text-5xl font-semibold tracking-tightest text-white leading-[1.05]">
+          Modeled for a contractor spending $10,000 a month on Google Ads.
+        </h2>
+        <p class="mt-6 text-dim leading-relaxed">
+          The table on the right walks through the arithmetic for a typical high volume operator. All inputs are adjustable inside the dashboard. Replace them with your own call logs and ticket values to see your specific recovery potential.
+        </p>
       </div>
-      <div class="flex items-center gap-2 text-slate-400 font-bold text-lg tracking-tight">
-        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93z"/></svg>
-        STORMSHIELD ROOFING
-      </div>
-      <div class="flex items-center gap-2 text-slate-400 font-bold text-lg tracking-tight">
-        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/></svg>
-        IRONHORSE PLUMBING
-      </div>
-      <div class="flex items-center gap-2 text-slate-400 font-bold text-lg tracking-tight">
-        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
-        BLUE SKY ELECTRIC
-      </div>
-      <div class="flex items-center gap-2 text-slate-400 font-bold text-lg tracking-tight">
-        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
-        REDLINE GARAGE DOORS
-      </div>
-      <div class="flex items-center gap-2 text-slate-400 font-bold text-lg tracking-tight">
-        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0L1.5 6v12L12 24l10.5-6V6L12 0z"/></svg>
-        NORTHSTAR PEST CO
+
+      <div class="lg:col-span-7">
+        <div class="card rounded-xl overflow-hidden">
+          <div class="flex items-center justify-between px-6 py-4 border-b hairline">
+            <p class="text-[13px] font-semibold text-white tracking-tight">Monthly Recovery Model</p>
+            <span class="text-[11px] mono text-dimmer">Illustrative</span>
+          </div>
+          <div class="divide-y divide-white/5">
+            <div class="flex items-center justify-between px-6 py-4">
+              <span class="text-[14px] text-dim">Monthly ad spend</span>
+              <span class="text-[14px] font-semibold text-white mono">$10,000</span>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4">
+              <span class="text-[14px] text-dim">Inbound calls generated</span>
+              <span class="text-[14px] font-semibold text-white mono">400</span>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4">
+              <span class="text-[14px] text-dim">Unanswered at peak (20%)</span>
+              <span class="text-[14px] font-semibold text-white mono">80</span>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4">
+              <span class="text-[14px] text-dim">Callers who leave voicemail</span>
+              <span class="text-[14px] font-semibold text-white mono">16</span>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4">
+              <span class="text-[14px] text-dim">Silently lost leads</span>
+              <span class="text-[14px] font-semibold text-white mono">64</span>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4">
+              <span class="text-[14px] text-dim">Intercept engagement rate</span>
+              <span class="text-[14px] font-semibold text-white mono">35%</span>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4">
+              <span class="text-[14px] text-dim">Close rate on engaged leads</span>
+              <span class="text-[14px] font-semibold text-white mono">25%</span>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4 bg-slate-900/50">
+              <span class="text-[14px] text-white font-semibold">Jobs recovered per month</span>
+              <span class="text-[14px] font-semibold text-white mono">~5.6</span>
+            </div>
+            <div class="flex items-center justify-between px-6 py-5 bg-slate-100 text-slate-950">
+              <span class="text-[14px] font-semibold">Recovered revenue @ $850 avg ticket</span>
+              <span class="text-lg font-semibold mono">$4,760</span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-4 text-[11px] text-dimmer leading-relaxed">
+          Revenue model based on published industry averages. Not a guarantee of results. Actual performance varies by vertical, region, and operator.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- THE MATH SECTION -->
-<section id="math" class="relative py-24 lg:py-32">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+<!-- PRODUCT / INFRASTRUCTURE -->
+<section id="product" class="relative border-b hairline">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
 
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <p class="inline-block text-xs uppercase tracking-[0.25em] text-electric font-bold mb-4 px-3 py-1 rounded-full border border-electric/30 bg-electric/5">
-        The Math
-      </p>
-      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter gradient-text leading-[1.05]">
-        Every missed call is<br/>a paid lead in the trash.
-      </h2>
-      <p class="mt-6 text-lg text-slate-400 leading-relaxed">
-        You spent good money to make that phone ring. Here is exactly what is happening when nobody picks up, and how we fix it.
-      </p>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
-
-      <!-- CARD 1: THE LEAK -->
-      <div class="card-hover relative bg-slatecard/80 border border-slateborder rounded-3xl p-8 backdrop-blur">
-        <div class="absolute top-6 right-6 number-badge text-xs font-bold text-electric px-2.5 py-1 rounded-md tracking-wider">01</div>
-        <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-6">
-          <svg class="w-7 h-7 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
-        </div>
-        <h3 class="text-2xl font-bold text-white mb-3 tracking-tight">The Leak.</h3>
-        <p class="text-slate-400 leading-relaxed">
-          80% of missed callers do not leave a voicemail. They call the next guy.
-        </p>
-        <div class="mt-8 pt-6 border-t border-slateborder">
-          <div class="flex items-baseline gap-2">
-            <span class="text-4xl font-extrabold text-white">80%</span>
-            <span class="text-sm text-slate-500">walk away silently</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 2: THE INTERCEPT -->
-      <div class="card-hover relative bg-slatecard/80 border border-electric/40 rounded-3xl p-8 backdrop-blur shadow-glow">
-        <div class="absolute top-6 right-6 number-badge text-xs font-bold text-electric px-2.5 py-1 rounded-md tracking-wider">02</div>
-        <div class="w-14 h-14 rounded-2xl bg-electric/15 border border-electric/30 flex items-center justify-center mb-6">
-          <svg class="w-7 h-7 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        </div>
-        <h3 class="text-2xl font-bold text-white mb-3 tracking-tight">The Intercept.</h3>
-        <p class="text-slate-400 leading-relaxed">
-          Our software automatically texts them within 60 seconds of a missed call.
-        </p>
-        <div class="mt-8 pt-6 border-t border-slateborder">
-          <div class="flex items-baseline gap-2">
-            <span class="text-4xl font-extrabold electric-text">60s</span>
-            <span class="text-sm text-slate-500">to engage the lead</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- CARD 3: THE RECOVERY -->
-      <div class="card-hover relative bg-slatecard/80 border border-slateborder rounded-3xl p-8 backdrop-blur">
-        <div class="absolute top-6 right-6 number-badge text-xs font-bold text-electric px-2.5 py-1 rounded-md tracking-wider">03</div>
-        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6">
-          <svg class="w-7 h-7 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-        </div>
-        <h3 class="text-2xl font-bold text-white mb-3 tracking-tight">The Recovery.</h3>
-        <p class="text-slate-400 leading-relaxed">
-          You freeze the customer, book the job, and recover lost ad spend.
-        </p>
-        <div class="mt-8 pt-6 border-t border-slateborder">
-          <div class="flex items-baseline gap-2">
-            <span class="text-4xl font-extrabold text-emerald-400">37%</span>
-            <span class="text-sm text-slate-500">avg booking lift</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ROI CALCULATOR / METRICS STRIP -->
-<section class="relative py-20">
-  <div class="max-w-6xl mx-auto px-6 lg:px-8">
-    <div class="relative overflow-hidden rounded-3xl border border-slateborder bg-gradient-to-br from-slatecard via-slatecard to-slatebg p-10 lg:p-16">
-      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-electric/20 blur-3xl"></div>
-      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-electric/10 blur-3xl"></div>
-
-      <div class="relative grid lg:grid-cols-4 gap-10 items-center">
-        <div class="lg:col-span-2">
-          <p class="text-xs uppercase tracking-[0.25em] text-electric font-bold mb-3">Average Operator Result</p>
-          <h3 class="text-3xl lg:text-4xl font-extrabold gradient-text leading-tight tracking-tight">
-            One missed call recovered pays for the whole month.
-          </h3>
-        </div>
-        <div>
-          <p class="text-5xl font-extrabold electric-text">$4,280</p>
-          <p class="text-sm text-slate-400 mt-2">Recovered revenue per month</p>
-        </div>
-        <div>
-          <p class="text-5xl font-extrabold gradient-text">14x</p>
-          <p class="text-sm text-slate-400 mt-2">Return on subscription cost</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS / FEATURES -->
-<section class="relative py-24 lg:py-32">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8">
-
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <p class="inline-block text-xs uppercase tracking-[0.25em] text-electric font-bold mb-4 px-3 py-1 rounded-full border border-electric/30 bg-electric/5">
-        Setup in 4 Minutes
-      </p>
-      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter gradient-text leading-[1.05]">
-        Plug in your business line.<br/>Watch the revenue come back.
+    <div class="max-w-3xl mb-16">
+      <p class="section-label mb-4">The Product</p>
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tightest text-white leading-[1.05]">
+        A quiet piece of infrastructure<br/>that never sleeps.
       </h2>
     </div>
 
-    <div class="grid lg:grid-cols-2 gap-6">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 border-t border-l hairline-strong">
 
-      <div class="bg-slatecard/60 border border-slateborder rounded-3xl p-8 backdrop-blur">
-        <div class="flex items-start gap-5">
-          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center">
-            <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-          </div>
-          <div>
-            <h4 class="text-xl font-bold text-white mb-2 tracking-tight">Connects to any business number</h4>
-            <p class="text-slate-400 leading-relaxed">Works with VoIP, landline, mobile, and answering services. Zero number porting required. Keep your existing phone setup exactly as it is.</p>
-          </div>
+      <div class="p-8 border-r border-b hairline">
+        <div class="w-9 h-9 rounded-md bg-slate-900 border hairline-strong flex items-center justify-center mb-5">
+          <svg class="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
         </div>
+        <h4 class="text-[15px] font-semibold text-white tracking-tight mb-2">Number agnostic</h4>
+        <p class="text-[14px] text-dim leading-relaxed">Connects to VoIP, landline, or mobile business numbers without porting.</p>
       </div>
 
-      <div class="bg-slatecard/60 border border-slateborder rounded-3xl p-8 backdrop-blur">
-        <div class="flex items-start gap-5">
-          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center">
-            <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-          </div>
-          <div>
-            <h4 class="text-xl font-bold text-white mb-2 tracking-tight">Custom scripts that actually convert</h4>
-            <p class="text-slate-400 leading-relaxed">Pre built templates for HVAC emergency calls, plumbing leaks, roof inspections, and more. Edit in seconds, sound like your best CSR.</p>
-          </div>
+      <div class="p-8 border-r border-b hairline">
+        <div class="w-9 h-9 rounded-md bg-slate-900 border hairline-strong flex items-center justify-center mb-5">
+          <svg class="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
         </div>
+        <h4 class="text-[15px] font-semibold text-white tracking-tight mb-2">Sub 30 second trigger</h4>
+        <p class="text-[14px] text-dim leading-relaxed">Automated response fires the moment a call is marked unanswered.</p>
       </div>
 
-      <div class="bg-slatecard/60 border border-slateborder rounded-3xl p-8 backdrop-blur">
-        <div class="flex items-start gap-5">
-          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center">
-            <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
-          </div>
-          <div>
-            <h4 class="text-xl font-bold text-white mb-2 tracking-tight">Real time dashboard for the whole team</h4>
-            <p class="text-slate-400 leading-relaxed">See which callers were intercepted, who replied, and which jobs got booked. Track every dollar of recovered revenue, by hour, by tech, by source.</p>
-          </div>
+      <div class="p-8 border-r border-b hairline">
+        <div class="w-9 h-9 rounded-md bg-slate-900 border hairline-strong flex items-center justify-center mb-5">
+          <svg class="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
         </div>
+        <h4 class="text-[15px] font-semibold text-white tracking-tight mb-2">Revenue ledger</h4>
+        <p class="text-[14px] text-dim leading-relaxed">Every intercepted call, reply, and booked job attributed back to source.</p>
       </div>
 
-      <div class="bg-slatecard/60 border border-slateborder rounded-3xl p-8 backdrop-blur">
-        <div class="flex items-start gap-5">
-          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-electric/15 border border-electric/30 flex items-center justify-center">
-            <svg class="w-6 h-6 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          </div>
-          <div>
-            <h4 class="text-xl font-bold text-white mb-2 tracking-tight">A2P 10DLC compliant out of the box</h4>
-            <p class="text-slate-400 leading-relaxed">We handle carrier registration, brand approval, and opt out compliance so your messages land in the inbox, not the spam folder. White glove onboarding included.</p>
-          </div>
+      <div class="p-8 border-b hairline">
+        <div class="w-9 h-9 rounded-md bg-slate-900 border hairline-strong flex items-center justify-center mb-5">
+          <svg class="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         </div>
+        <h4 class="text-[15px] font-semibold text-white tracking-tight mb-2">TCPA compliant</h4>
+        <p class="text-[14px] text-dim leading-relaxed">Carrier registered messaging with opt out handling built in.</p>
+      </div>
+
+      <div class="p-8 border-r border-b md:border-b-0 hairline">
+        <div class="w-9 h-9 rounded-md bg-slate-900 border hairline-strong flex items-center justify-center mb-5">
+          <svg class="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+        </div>
+        <h4 class="text-[15px] font-semibold text-white tracking-tight mb-2">Vertical scripts</h4>
+        <p class="text-[14px] text-dim leading-relaxed">Templates tuned to HVAC, plumbing, and roofing dispatch workflows.</p>
+      </div>
+
+      <div class="p-8 border-r border-b md:border-b-0 hairline">
+        <div class="w-9 h-9 rounded-md bg-slate-900 border hairline-strong flex items-center justify-center mb-5">
+          <svg class="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h4 class="text-[15px] font-semibold text-white tracking-tight mb-2">Business hours logic</h4>
+        <p class="text-[14px] text-dim leading-relaxed">Peak hour, after hour, and on call rotations handled per location.</p>
+      </div>
+
+      <div class="p-8 border-r border-b md:border-b-0 hairline">
+        <div class="w-9 h-9 rounded-md bg-slate-900 border hairline-strong flex items-center justify-center mb-5">
+          <svg class="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <h4 class="text-[15px] font-semibold text-white tracking-tight mb-2">CRM handoff</h4>
+        <p class="text-[14px] text-dim leading-relaxed">Pushes structured lead data into ServiceTitan, Housecall Pro, or Jobber.</p>
+      </div>
+
+      <div class="p-8 border-b md:border-b-0 hairline">
+        <div class="w-9 h-9 rounded-md bg-slate-900 border hairline-strong flex items-center justify-center mb-5">
+          <svg class="w-4 h-4 text-slate-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </div>
+        <h4 class="text-[15px] font-semibold text-white tracking-tight mb-2">Multi location</h4>
+        <p class="text-[14px] text-dim leading-relaxed">Roll up reporting across every branch with per location routing rules.</p>
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIAL -->
-<section class="relative py-20">
-  <div class="max-w-5xl mx-auto px-6 lg:px-8">
-    <div class="relative overflow-hidden rounded-3xl border border-slateborder bg-slatecard/60 p-10 lg:p-16 backdrop-blur">
-      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-electric to-transparent opacity-60"></div>
-      <svg class="w-12 h-12 text-electric mb-6 opacity-60" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-      <p class="text-2xl lg:text-3xl font-semibold text-white leading-snug tracking-tight">
-        We were burning $14,000 a month on Google Ads and missing 30% of the calls. ServiceIntercept paid for itself in the first 48 hours. This is the highest ROI tool in our entire stack.
-      </p>
-      <div class="mt-10 flex items-center gap-4">
-        <img class="w-14 h-14 rounded-full object-cover border-2 border-electric/40" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&h=200&fit=crop&crop=faces" alt="">
-        <div>
-          <p class="font-bold text-white">Marcus Reilly</p>
-          <p class="text-sm text-slate-400">Owner, Apex HVAC and Mechanical</p>
+<!-- INFRASTRUCTURE STATUS -->
+<section id="infrastructure" class="relative border-b hairline">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+    <div class="grid lg:grid-cols-12 gap-16 items-start">
+      <div class="lg:col-span-5">
+        <p class="section-label mb-4">Infrastructure</p>
+        <h2 class="text-4xl lg:text-5xl font-semibold tracking-tightest text-white leading-[1.05]">
+          Reliable plumbing for your most valuable calls.
+        </h2>
+        <p class="mt-6 text-dim leading-relaxed">
+          ServiceIntercept runs on redundant US based carriers with an enforced 99.99% delivery SLA. If the system does not fire, you do not pay.
+        </p>
+      </div>
+      <div class="lg:col-span-7 card rounded-xl p-8">
+        <div class="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-[11px] uppercase tracking-wider text-dimmer font-semibold">Message delivery</span>
+            </div>
+            <p class="text-3xl font-semibold text-white tracking-tightest mono">99.99%</p>
+            <p class="text-xs text-dimmer mt-1">Trailing 90 day SLA</p>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-[11px] uppercase tracking-wider text-dimmer font-semibold">Median trigger</span>
+            </div>
+            <p class="text-3xl font-semibold text-white tracking-tightest mono">11.4s</p>
+            <p class="text-xs text-dimmer mt-1">Missed call to outbound text</p>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-[11px] uppercase tracking-wider text-dimmer font-semibold">Data residency</span>
+            </div>
+            <p class="text-3xl font-semibold text-white tracking-tightest mono">US</p>
+            <p class="text-xs text-dimmer mt-1">SOC 2 Type II controls</p>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span class="text-[11px] uppercase tracking-wider text-dimmer font-semibold">Carrier coverage</span>
+            </div>
+            <p class="text-3xl font-semibold text-white tracking-tightest mono">T Mobile, AT&amp;T, Verizon</p>
+            <p class="text-xs text-dimmer mt-1">A2P 10DLC registered</p>
+          </div>
         </div>
-        <div class="ml-auto hidden sm:block text-right">
-          <p class="text-3xl font-extrabold electric-text">+$11,200</p>
-          <p class="text-xs text-slate-500 uppercase tracking-wider">recovered in week one</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="relative border-b hairline">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+    <div class="max-w-3xl mb-14">
+      <p class="section-label mb-4">Pricing</p>
+      <h2 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tightest text-white leading-[1.05]">
+        Flat monthly fee.<br/>No per message markups.
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+
+      <div class="card rounded-xl p-8">
+        <div class="flex items-center justify-between mb-6">
+          <p class="text-[13px] font-semibold text-white">Operator</p>
+          <span class="text-[11px] mono text-dimmer">Single location</span>
         </div>
+        <div class="flex items-baseline gap-1 mb-6">
+          <span class="text-5xl font-semibold text-white tracking-tightest mono">$297</span>
+          <span class="text-sm text-dimmer">/mo</span>
+        </div>
+        <ul class="space-y-3 text-[14px] text-dim mb-8">
+          <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-slate-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Up to 500 monthly calls</li>
+          <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-slate-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>A2P 10DLC registration included</li>
+          <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-slate-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Revenue ledger dashboard</li>
+        </ul>
+        <a href="#cta" class="btn-secondary block text-center py-2.5 rounded-md text-sm font-semibold">Start trial</a>
+      </div>
+
+      <div class="rounded-xl p-8 bg-slate-100 text-slate-950 relative">
+        <div class="absolute top-4 right-4 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-950 text-slate-100">Most selected</div>
+        <div class="flex items-center justify-between mb-6">
+          <p class="text-[13px] font-semibold">Volume</p>
+          <span class="text-[11px] mono text-slate-500">Up to 3 locations</span>
+        </div>
+        <div class="flex items-baseline gap-1 mb-6">
+          <span class="text-5xl font-semibold tracking-tightest mono">$697</span>
+          <span class="text-sm text-slate-500">/mo</span>
+        </div>
+        <ul class="space-y-3 text-[14px] text-slate-700 mb-8">
+          <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-slate-950 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Up to 2,000 monthly calls</li>
+          <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-slate-950 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>ServiceTitan and Housecall Pro sync</li>
+          <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-slate-950 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Multi location routing</li>
+          <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-slate-950 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Priority support channel</li>
+        </ul>
+        <a href="#cta" class="block text-center py-2.5 rounded-md text-sm font-semibold bg-slate-950 text-slate-100 hover:bg-slate-800 transition">Start trial</a>
+      </div>
+
+      <div class="card rounded-xl p-8">
+        <div class="flex items-center justify-between mb-6">
+          <p class="text-[13px] font-semibold text-white">Fleet</p>
+          <span class="text-[11px] mono text-dimmer">4+ locations</span>
+        </div>
+        <div class="flex items-baseline gap-1 mb-6">
+          <span class="text-5xl font-semibold text-white tracking-tightest mono">Custom</span>
+        </div>
+        <ul class="space-y-3 text-[14px] text-dim mb-8">
+          <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-slate-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Unmetered call volume</li>
+          <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-slate-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Dedicated account engineer</li>
+          <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-0.5 text-slate-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Custom SLA and onboarding</li>
+        </ul>
+        <a href="#cta" class="btn-secondary block text-center py-2.5 rounded-md text-sm font-semibold">Contact sales</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- FINAL CTA -->
-<section id="cta" class="relative py-24 lg:py-32">
-  <div class="max-w-5xl mx-auto px-6 lg:px-8">
-    <div class="relative overflow-hidden rounded-3xl border border-electric/30 bg-gradient-to-br from-slatecard via-slatebg to-slatecard p-12 lg:p-20 text-center">
-      <div class="absolute inset-0 grid-bg opacity-30"></div>
-      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-electric/20 blur-3xl"></div>
-
-      <div class="relative">
-        <p class="inline-block text-xs uppercase tracking-[0.25em] text-electric font-bold mb-5 px-3 py-1 rounded-full border border-electric/40 bg-electric/10">
-          Free 14 Day Trial · No Credit Card
-        </p>
-        <h2 class="text-5xl lg:text-6xl font-extrabold tracking-tighter gradient-text leading-[1.05]">
-          Your next missed call<br/>does not have to be lost.
-        </h2>
-        <p class="mt-6 text-lg text-slate-400 max-w-xl mx-auto">
-          Join 2,400+ home service operators turning dropped calls into booked jobs. Setup takes four minutes.
-        </p>
-
-        <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
-          <a href="#" class="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-semibold text-white text-lg">
-            Start Recovering Calls
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-          </a>
-          <a href="#" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-semibold text-white border border-slateborder bg-slatecard/60 hover:bg-slatecard transition text-lg">
-            Book a 15 Min Demo
-          </a>
-        </div>
-
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-slate-400">
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            No long term contract
-          </div>
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Cancel any time
-          </div>
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            US based support
-          </div>
-          <div class="flex items-center gap-2">
-            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            Live in 4 minutes
-          </div>
-        </div>
-      </div>
+<section id="cta" class="relative border-b hairline">
+  <div class="max-w-5xl mx-auto px-6 lg:px-8 py-24 lg:py-32 text-center">
+    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tightest text-white leading-[1.05]">
+      The next missed call<br/>can still be yours.
+    </h2>
+    <p class="mt-6 text-lg text-dim max-w-2xl mx-auto leading-relaxed">
+      Start a 14 day trial. Connect your business line in four minutes. Measure recovered revenue from the first week.
+    </p>
+    <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="#" class="btn-primary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md font-semibold text-[15px]">
+        Request access
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+      <a href="#" class="btn-secondary inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md font-semibold text-[15px]">
+        Book a technical walkthrough
+      </a>
+    </div>
+    <div class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs text-dimmer">
+      <span>No credit card required</span>
+      <span class="w-1 h-1 rounded-full bg-slate-700"></span>
+      <span>Cancel any time</span>
+      <span class="w-1 h-1 rounded-full bg-slate-700"></span>
+      <span>US based support</span>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="border-t border-slateborder bg-slatebg/80">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12">
-    <div class="grid md:grid-cols-4 gap-10">
-      <div class="md:col-span-2">
-        <a href="#" class="flex items-center gap-2.5 mb-4">
-          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-electric to-blue-700 flex items-center justify-center shadow-glow">
-            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+<!-- COMPLIANCE FOOTER -->
+<footer id="compliance" class="bg-slate-950">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+
+    <div class="grid md:grid-cols-12 gap-10 pb-12 border-b hairline">
+      <div class="md:col-span-5">
+        <a href="#" class="flex items-center gap-2.5 mb-5">
+          <div class="w-7 h-7 rounded-md bg-slate-100 flex items-center justify-center">
+            <svg class="w-4 h-4 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h6l2 -4 4 8 2 -4h2" /></svg>
           </div>
-          <span class="text-lg font-bold tracking-tight">ServiceIntercept</span>
+          <span class="text-[15px] font-semibold tracking-tight">ServiceIntercept</span>
         </a>
-        <p class="text-sm text-slate-500 max-w-xs leading-relaxed">The automated missed call text back system built for high volume home service operators.</p>
+        <p class="text-[13px] text-dim leading-relaxed max-w-sm">
+          Revenue recovery infrastructure for high volume HVAC, plumbing, and roofing contractors.
+        </p>
+
+        <!-- Compliance badges -->
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border hairline-strong">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-slate-200">TCPA Compliant</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border hairline-strong">
+            <svg class="w-3.5 h-3.5 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-slate-200">A2P 10DLC Registered</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border hairline-strong">
+            <svg class="w-3.5 h-3.5 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            <span class="text-[11px] font-semibold tracking-wider uppercase text-slate-200">SOC 2 Type II</span>
+          </div>
+        </div>
       </div>
-      <div>
-        <p class="text-xs uppercase tracking-wider font-bold text-slate-300 mb-4">Product</p>
-        <ul class="space-y-3 text-sm text-slate-500">
-          <li><a href="#" class="hover:text-white transition">Features</a></li>
-          <li><a href="#" class="hover:text-white transition">Pricing</a></li>
+
+      <div class="md:col-span-2">
+        <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-300 mb-4">Product</p>
+        <ul class="space-y-3 text-[13px] text-dim">
+          <li><a href="#" class="hover:text-white transition">Platform</a></li>
           <li><a href="#" class="hover:text-white transition">Integrations</a></li>
+          <li><a href="#" class="hover:text-white transition">Pricing</a></li>
           <li><a href="#" class="hover:text-white transition">Changelog</a></li>
         </ul>
       </div>
-      <div>
-        <p class="text-xs uppercase tracking-wider font-bold text-slate-300 mb-4">Company</p>
-        <ul class="space-y-3 text-sm text-slate-500">
+
+      <div class="md:col-span-2">
+        <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-300 mb-4">Company</p>
+        <ul class="space-y-3 text-[13px] text-dim">
           <li><a href="#" class="hover:text-white transition">About</a></li>
-          <li><a href="#" class="hover:text-white transition">Customers</a></li>
           <li><a href="#" class="hover:text-white transition">Contact</a></li>
-          <li><a href="#" class="hover:text-white transition">Privacy</a></li>
+          <li><a href="#" class="hover:text-white transition">Support</a></li>
+          <li><a href="#" class="hover:text-white transition">Status</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-300 mb-4">Legal</p>
+        <ul class="space-y-3 text-[13px] text-dim">
+          <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-white transition">TCPA Compliance</a></li>
+          <li><a href="#" class="hover:text-white transition">Data Processing Addendum</a></li>
+          <li><a href="#" class="hover:text-white transition">Acceptable Use Policy</a></li>
         </ul>
       </div>
     </div>
-    <div class="mt-12 pt-8 border-t border-slateborder flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-xs text-slate-600">© 2026 ServiceIntercept Inc. All rights reserved.</p>
-      <p class="text-xs text-slate-600">Made for the operators who answer the phone.</p>
+
+    <!-- Legal disclaimer -->
+    <div class="pt-10 space-y-4">
+      <p class="text-[12px] text-dimmer leading-relaxed max-w-4xl">
+        ServiceIntercept is an independent software provider compatible with Google Local Services Ads. We are not affiliated with Google Inc.
+      </p>
+      <p class="text-[12px] text-dimmer leading-relaxed max-w-4xl">
+        Revenue models and industry figures shown on this page are illustrative. They reflect published industry averages and modeled projections, not guaranteed outcomes. Individual results vary based on call volume, average ticket value, close rate, and operator response handling. By using ServiceIntercept, customers agree to obtain and maintain all required consents for outbound messaging under the Telephone Consumer Protection Act (TCPA) and applicable state laws.
+      </p>
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-dimmer">
+        <p>© 2026 ServiceIntercept Inc. All rights reserved.</p>
+        <p>Delaware C Corporation · Registered in the United States</p>
+      </div>
     </div>
   </div>
 </footer>
